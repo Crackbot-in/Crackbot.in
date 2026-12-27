@@ -1,10 +1,13 @@
 # Weekly dependency update PRs. Each one runs CI before you merge it.
+# The cooldown matches the 2-week rule in AGENTS.md. Security updates skip it.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
     open-pull-requests-limit: 5
     groups:
       astro:
@@ -13,3 +16,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14

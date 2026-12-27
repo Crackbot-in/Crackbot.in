@@ -9,6 +9,7 @@ Static Astro site for crackbot.in. Deployed by Vercel on every push to `main`; o
 - **No inline styles.** CSP is `style-src 'self'`. Put CSS in `src/styles/global.css`; don't use `style=""` or `define:vars`.
 - **No external requests.** No CDN fonts, images or scripts. Fonts are system stacks; images are local SVG.
 - **Dependencies:** only `astro`. Add a package only with a strong reason. Versions are pinned exactly (`.npmrc` save-exact, ignore-scripts). Prefer releases at least 2 weeks old. Run `npm audit` before merging.
+- **Overrides:** `package.json` forces patched `css-select`, `css-what` and `domutils` because svgo (via astro) still asks for vulnerable versions. Remove them once svgo updates.
 
 ## Layout
 - `src/content/research/*.md` — research posts (schema in `src/content.config.ts`).
