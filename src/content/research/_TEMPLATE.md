@@ -32,7 +32,7 @@ findings:
   - "The second thing."
 
 # Optional cover image. Put images in ./images/<post-name>/ next to this file.
-# Without a cover, the post gets generated cover art for its topic.
+# Without a cover, the post simply has no image.
 # cover: ./images/qakbot-loader-2026/cover.png
 # coverAlt: "Describe what the image shows, for screen readers."
 

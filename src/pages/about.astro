@@ -1,10 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
-import { PRINCIPLES, SITE } from '../data/site';
+import { INTERNSHIP, PRINCIPLES, SITE } from '../data/site';
 ---
 <Page
   title="About"
-  label="About"
   heading="About Crackbot"
   intro="A security research group and think tank."
 >
@@ -15,6 +14,13 @@ import { PRINCIPLES, SITE } from '../data/site';
   <ul>
     {PRINCIPLES.map((p) => <li><strong>{p.title}.</strong> {p.body}</li>)}
   </ul>
+
+  {INTERNSHIP.open && (
+    <Fragment>
+    <h2>Work with us</h2>
+    <p>We take students as interns. The <a href="/join/">internship page</a> says what the work is and has a task to try.</p>
+    </Fragment>
+  )}
 
   <h2>Find us</h2>
   <p>Our code is on <a href={SITE.github} rel="noopener noreferrer">GitHub</a>. For anything else, see the <a href="/contact/">contact page</a>.</p>
