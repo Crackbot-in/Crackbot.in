@@ -1,0 +1,15 @@
+---
+// Links to topics that have at least one post. Hidden until there are two to choose from.
+import { TOPICS, type TopicKey } from '../data/site';
+import { getResearch } from '../data/research';
+interface Props { current?: TopicKey; }
+const { current } = Astro.props;
+const used = new Set((await getResearch()).map((p) => p.data.topic));
+const topics = Object.entries(TOPICS).filter(([key]) => used.has(key as TopicKey));
+---
+{topics.length > 1 && (
+  <nav class="filters" aria-label="Filter by topic">
+    <a href="/research/" aria-current={current ? undefined : 'page'}>All</a>
+    {topics.map(([key, t]) => <a href={`/research/topic/${key}/`} aria-current={key === current ? 'page' : undefined}>{t.short}</a>)}
+  </nav>
+)}

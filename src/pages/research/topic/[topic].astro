@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import TopicFilter from '../../../components/TopicFilter.astro';
 import ResearchList from '../../../components/ResearchList.astro';
 import { TOPICS, type TopicKey } from '../../../data/site';
 import { getResearch } from '../../../data/research';
@@ -14,16 +15,12 @@ const posts = (await getResearch()).filter((p) => p.data.topic === topic);
 <Base title={t.label} description={t.blurb}>
   <header class="page-head">
     <div class="wrap">
-      <p class="label">Research / {t.short}</p>
       <h1>{t.label}</h1>
       <p>{t.blurb}</p>
     </div>
   </header>
   <div class="wrap">
-    <nav class="filters" aria-label="Filter by topic">
-      <a href="/research/">All</a>
-      {Object.entries(TOPICS).map(([k, x]) => <a href={`/research/topic/${k}/`} aria-current={k === topic ? 'page' : undefined}>{x.short}</a>)}
-    </nav>
+    <TopicFilter current={topic} />
     <ResearchList items={posts} />
   </div>
 </Base>

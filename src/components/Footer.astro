@@ -1,5 +1,5 @@
 ---
-import { SITE, TOPICS } from '../data/site';
+import { SITE } from '../data/site';
 import Mark from './Mark.astro';
 const year = new Date().getFullYear();
 ---
@@ -11,18 +11,17 @@ const year = new Date().getFullYear();
         <p>A security research group and think tank.</p>
       </div>
       <div>
-        <h2>Research</h2>
+        <h2>Read</h2>
         <ul>
-          {Object.entries(TOPICS).map(([key, t]) => (
-            <li><a href={`/research/topic/${key}/`}>{t.short}</a></li>
-          ))}
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/disclosure/">Disclosure policy</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
         </ul>
       </div>
       <div>
         <h2>Group</h2>
         <ul>
           <li><a href="/about/">About</a></li>
-          <li><a href="/disclosure/">Disclosure policy</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy/">Privacy</a></li>
         </ul>
@@ -31,7 +30,6 @@ const year = new Date().getFullYear();
         <h2>Links</h2>
         <ul>
           <li><a href={SITE.github} rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="/rss.xml">RSS</a></li>
           <li><a href="/.well-known/security.txt">security.txt</a></li>
         </ul>
       </div>
