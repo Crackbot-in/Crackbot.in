@@ -16,7 +16,7 @@ date: 2026-11-08
 topic: malware
 # One of: Report | Advisory | Analysis | Note
 kind: Analysis
-# TLP:CLEAR = anyone may share it. TLP:GREEN = community only.
+# Always CLEAR (anyone may share it). This site is public, so other TLP labels fail the build.
 tlp: CLEAR
 
 # Authors: a plain name, or a name with a link. Stay anonymous with a handle like "Researcher".
@@ -59,10 +59,10 @@ Get-FileHash .\sample.bin -Algorithm SHA256
 
 ## Indicators of compromise
 
-| Type   | Value                                                              | Note          |
-| ------ | ------------------------------------------------------------------ | ------------- |
-| SHA256 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | loader        |
-| Domain | `x.test`                                                           | C2, defanged  |
+| Type   | Value                                | Note         |
+| ------ | ------------------------------------ | ------------ |
+| SHA256 | `REPLACE-WITH-SHA256-OF-THE-LOADER`  | loader       |
+| Domain | `x[.]test`                           | C2, defanged |
 
 Defang network indicators (`x[.]test`, `hxxp://`) so nobody clicks them by accident.
 

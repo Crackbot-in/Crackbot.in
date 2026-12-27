@@ -16,6 +16,9 @@ export default defineConfig({
   },
   // Images in posts are copied as-is (no native image-processing binary in the build).
   image: { service: passthroughImageService() },
+  // Prism marks tokens with classes; the default (Shiki) writes inline styles, which the CSP blocks.
+  // Token colours are in src/styles/global.css.
+  markdown: { syntaxHighlight: 'prism' },
   devToolbar: { enabled: false },
   telemetry: false,
 });

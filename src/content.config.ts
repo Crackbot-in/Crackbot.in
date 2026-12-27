@@ -26,7 +26,8 @@ const research = defineCollection({
       topic: z.enum(TOPICS),
       kind: z.enum(['Report', 'Advisory', 'Analysis', 'Note']).default('Note'),
       authors: z.array(author).default(['Crackbot Research']),
-      tlp: z.enum(['CLEAR', 'GREEN']).default('CLEAR'),
+      // The site is public, and CLEAR is the only TLP label that allows public release.
+      tlp: z.enum(['CLEAR']).default('CLEAR'),
       findings: z.array(z.string()).optional(),
       // Optional cover image, path relative to the .md file, e.g. ./images/my-report/cover.png
       // Without one, the post gets generated cover art for its topic.

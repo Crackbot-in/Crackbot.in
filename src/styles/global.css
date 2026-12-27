@@ -29,6 +29,12 @@
   --t-forensics: #2f7a4b;
   --t-notes: #5b5f6a;
 
+  --code-comment: #5f646e;
+  --code-keyword: #b3261e;
+  --code-string: #28693f;
+  --code-name: #1b56bf;
+  --code-value: #8f5000;
+
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
   --radius: 2px;
@@ -57,6 +63,11 @@
   --t-intelligence: #7aa7ff;
   --t-forensics: #5fc48a;
   --t-notes: #a3a6ad;
+  --code-comment: #8c8c86;
+  --code-keyword: #ff6b4a;
+  --code-string: #5fc48a;
+  --code-name: #7aa7ff;
+  --code-value: #f0a53a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -78,6 +89,11 @@
     --t-intelligence: #7aa7ff;
     --t-forensics: #5fc48a;
     --t-notes: #a3a6ad;
+    --code-comment: #8c8c86;
+    --code-keyword: #ff6b4a;
+    --code-string: #5fc48a;
+    --code-name: #7aa7ff;
+    --code-value: #f0a53a;
   }
 }
 
@@ -957,6 +973,43 @@ p {
   background: none;
   padding: 0;
   font-size: inherit;
+}
+/* Syntax highlighting: Prism token classes (see markdown in astro.config.mjs). */
+.prose .token.comment,
+.prose .token.prolog,
+.prose .token.doctype,
+.prose .token.cdata {
+  color: var(--code-comment);
+}
+.prose .token.keyword,
+.prose .token.atrule,
+.prose .token.important,
+.prose .token.tag,
+.prose .token.selector,
+.prose .token.deleted {
+  color: var(--code-keyword);
+}
+.prose .token.string,
+.prose .token.char,
+.prose .token.attr-value,
+.prose .token.regex,
+.prose .token.inserted {
+  color: var(--code-string);
+}
+.prose .token.function,
+.prose .token.class-name,
+.prose .token.builtin,
+.prose .token.property,
+.prose .token.key,
+.prose .token.attr-name {
+  color: var(--code-name);
+}
+.prose .token.number,
+.prose .token.boolean,
+.prose .token.constant,
+.prose .token.symbol,
+.prose .token.variable {
+  color: var(--code-value);
 }
 .prose table {
   width: 100%;
