@@ -1,99 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroFigure from '../components/HeroFigure.astro';
-import Cover from '../components/Cover.astro';
+import Exhibit from '../components/Exhibit.astro';
 import ResearchList from '../components/ResearchList.astro';
-import { SITE, TOPICS, PRINCIPLES, type TopicKey } from '../data/site';
-import { getResearch, formatDate, readingTime } from '../data/research';
+import { SITE, TOPICS, INTERNSHIP } from '../data/site';
+import { getResearch } from '../data/research';
 
 const posts = await getResearch();
-const [lead, ...rest] = posts;
-const areas: TopicKey[] = ['vulnerabilities', 'malware', 'intelligence', 'forensics'];
+const areas = Object.entries(TOPICS).filter(([key]) => key !== 'notes');
 ---
 <Base>
   <section class="hero">
     <div class="wrap">
-      <div>
-        <p class="label">Security research group &amp; think tank</p>
-        <h1>Security research, shared with the <em>community.</em></h1>
-        <p class="lede">We are a group of people who work in cyber security. We research vulnerabilities, malware and threat activity, and publish what we learn so others can use it.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/research/">Read the research</a>
-          <a class="btn btn-ghost" href="/disclosure/">Disclosure policy</a>
+      <div class="hero-text">
+        <h1>This email is fake. Here is how you can tell.</h1>
+        <div>
+          <p>Crackbot is a security research group. We look at vulnerabilities, malware and threat activity, work out what happened, and write it down so other people can use it.</p>
+          <div class="actions">
+            {INTERNSHIP.open && <a class="btn" href="/join/">Intern with us</a>}
+            <a class={INTERNSHIP.open ? 'btn btn-plain' : 'btn'} href="/research/">Read the research</a>
+          </div>
         </div>
       </div>
-      <HeroFigure />
+      <Exhibit />
+      <p class="small">We wrote this email as a training sample. It is not from a real case.</p>
     </div>
   </section>
+
+  {INTERNSHIP.open && (
+    <section class="hire" aria-labelledby="hire">
+      <div class="wrap">
+        <div>
+          <h2 id="hire">We are taking interns</h2>
+          <p>If you read the email above and wanted to check the headers yourself, you will probably like the work.</p>
+          <a class="btn btn-band" href="/join/">See the work and try the task</a>
+        </div>
+        <dl class="work">
+          {areas.map(([, t]) => <div><dt>{t.label}</dt><dd>{t.intern}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  )}
 
   <section class="wrap section" aria-labelledby="latest">
     <div class="section-head">
-      <h2 id="latest">Latest</h2>
+      <h2 id="latest">Published</h2>
       <a href="/research/">All research</a>
     </div>
-    {lead && (
-      <a class="feature" href={`/research/${lead.id}/`}>
-        <Cover post={lead} />
-        <div>
-          <div class="meta">
-            <span class={`topic topic-${lead.data.topic}`}>{TOPICS[lead.data.topic].short}</span>
-            <span>{formatDate(lead.data.date)}</span>
-            <span>{readingTime(lead.body)}</span>
-          </div>
-          <h3>{lead.data.title}</h3>
-          <p>{lead.data.summary}</p>
-        </div>
-      </a>
-    )}
-    {rest.length > 0 && <div class="section"><ResearchList items={rest.slice(0, 5)} /></div>}
+    <ResearchList items={posts.slice(0, 6)} />
   </section>
 
-  <section class="wrap section" aria-labelledby="areas">
-    <div class="section-head">
-      <h2 id="areas">What we look at</h2>
-    </div>
-    <div class="areas">
-      {areas.map((key, i) => (
-        <div class="area">
-          <span class="num">0{i + 1}</span>
-          <span class={`swatch sw-${key}`}></span>
-          <h3><a href={`/research/topic/${key}/`}>{TOPICS[key].label}</a></h3>
-          <p>{TOPICS[key].blurb}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="how">
-    <div class="section-head">
-      <h2 id="how">How we work</h2>
-      <a href="/about/">About us</a>
-    </div>
-    <div class="principles">
-      {PRINCIPLES.map((p) => (
-        <div class="principle">
-          <h3>{p.title}</h3>
-          <p>{p.body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="band" aria-label="Disclosure">
-    <div class="wrap">
-      <div class="band-cell">
-        <p class="label">Vendors</p>
-        <h2>Found something in your product?</h2>
-        <p>If we find a vulnerability, including a zero-day, we report it to you privately first,<br />
-        and give you time to fix it.</p>
-        <a class="more" href="/disclosure/">Disclosure policy</a>
+  <section class="wrap section" aria-label="Reporting vulnerabilities">
+    <div class="pair">
+      <div>
+        <h2>We found something in your product</h2>
+        <p>We report it to you privately first and give you time to fix it. The <a href="/disclosure/">disclosure policy</a> has the dates.</p>
       </div>
-      <div class="band-cell">
-        <p class="label">Researchers</p>
-        <h2>Found something in ours?</h2>
-        <p>Email <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a>.<br />
-        We will look into it and credit you if you would like.</p>
-        <a class="more" href="/.well-known/security.txt">security.txt</a>
+      <div>
+        <h2>You found something in ours</h2>
+        <p>Email <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a>. We will look into it and credit you if you would like.</p>
       </div>
     </div>
   </section>

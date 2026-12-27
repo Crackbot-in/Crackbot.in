@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, TOPICS, INTERNSHIP, PRINCIPLES } from '../../data/site';
+import { SAMPLE_LOG } from '../../data/sample-log';
+
+const areas = Object.entries(TOPICS).filter(([key]) => key !== 'notes');
+const terms = INTERNSHIP.terms.filter((t) => t.value);
+const lines = SAMPLE_LOG.trimEnd().split('\n');
+const body = ['Name:', 'College, course and year:', 'Area I want to work on:', 'Something I made or wrote (optional link):', '', '1. What happened, in order:', '', '2. What the log cannot tell me:', '', '3. What I would do first:', ''].join('\r\n');
+const apply = `mailto:${SITE.email}?subject=${encodeURIComponent('Internship application')}&body=${encodeURIComponent(body)}`;
+---
+<Base title="Internships" description="Intern with Crackbot. See what the work is, then send us your analysis of a short log.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>{INTERNSHIP.open ? 'Intern with us' : 'Internships are closed for now'}</h1>
+      {INTERNSHIP.open
+        ? <p>For students who would rather take something apart than read about it. There is no test score to send. There is a log to read.</p>
+        : <p>We are not taking applications at the moment. The work and the task are still here if you want to try them.</p>}
+    </div>
+  </header>
+
+  {terms.length > 0 && (
+    <section class="wrap section" aria-label="Terms">
+      <dl class="terms">{terms.map((t) => <div><dt>{t.label}</dt><dd>{t.value}</dd></div>)}</dl>
+    </section>
+  )}
+
+  <section class="wrap section" aria-labelledby="work">
+    <div class="section-head"><h2 id="work">Pick one area</h2></div>
+    <dl class="work work-wide">
+      {areas.map(([, t]) => <div><dt>{t.label}</dt><dd>{t.intern}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap section" aria-labelledby="rules">
+    <div class="section-head"><h2 id="rules">Rules that apply from day one</h2></div>
+    <div class="trio">
+      {PRINCIPLES.map((p) => <div><h3>{p.title}</h3><p>{p.body}</p></div>)}
+    </div>
+  </section>
+
+  <section class="task" aria-labelledby="task">
+    <div class="wrap">
+      <h2 id="task">The task</h2>
+      <p>This is part of a web server log for a college notice board. We made it up, and it is all you get. Something went wrong that night.</p>
+      <div class="sheet">
+        <pre tabindex="0" role="region" aria-label="Web server log"><code>{lines.map((l, i) => <Fragment><span>{l}</span>{i < lines.length - 1 && '\n'}</Fragment>)}</code></pre>
+      </div>
+      <p class="small"><a href="/join/access-log.txt">Open the log as a text file</a></p>
+      <ol class="questions">
+        <li><strong>What happened, in order?</strong> Point to the lines that made you think so.</li>
+        <li><strong>What can’t this log tell you?</strong> This is the one we care about most.</li>
+        <li><strong>What would you do first?</strong> You are the one who got the phone call.</li>
+      </ol>
+    </div>
+  </section>
+
+  {INTERNSHIP.open && (
+    <section class="wrap section" aria-labelledby="apply">
+      <div class="pair">
+        <div>
+          <h2 id="apply">Send it to us</h2>
+          <p>One page is plenty. Partial answers are fine if you say where you got stuck. If you used an AI tool, tell us what you checked yourself.</p>
+          <p>Everything you need is in the log. Please don’t scan or test this site, or anyone else’s, as part of your application.</p>
+        </div>
+        <div>
+          <a class="btn" href={apply}>Email your answer</a>
+          <p class="small">The button opens an email with the headings filled in. If it doesn’t, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your name, course and year, the area you picked and your three answers.</p>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

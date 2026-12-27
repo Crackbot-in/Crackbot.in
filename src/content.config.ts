@@ -29,7 +29,7 @@ const research = defineCollection({
       tlp: z.enum(['CLEAR', 'GREEN']).default('CLEAR'),
       findings: z.array(z.string()).optional(),
       // Optional cover image, path relative to the .md file, e.g. ./images/my-report/cover.png
-      // Without one, the post gets generated cover art for its topic.
+      // Without one, the post simply has no image.
       cover: image().optional(),
       coverAlt: z.string().optional(),
       draft: z.boolean().default(false),

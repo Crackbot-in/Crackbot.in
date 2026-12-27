@@ -1,0 +1,33 @@
+---
+// Home-page picture: a phishing email we wrote, marked up the way an analyst would.
+// Domains and addresses are reserved for documentation, so none of it points anywhere.
+const notes = [
+  { title: 'SPF passes, and it means nothing', body: 'The check is for the domain that sent it, campus-pay. It says nothing about the college.' },
+  { title: 'DMARC fails', body: 'The sender claims to be the college, and neither SPF nor DKIM backs that up.' },
+  { title: 'Replies go somewhere else', body: 'The accounts office does not use a free mailbox.' },
+  { title: 'The link is not what it says', body: 'Read a domain from the right. This one belongs to campus-pay, whatever comes before it.' },
+];
+---
+<figure class="exhibit">
+  <div class="sheet">
+    <pre tabindex="0" role="region" aria-label="Source of a fake email"><code><span>Return-Path: &lt;bounce@mailer.campus-pay.example&gt;</span>
+<span>Received: from mail.campus-pay.example (unknown [203.0.113.47])</span>
+<span>    by mx.college.example; Mon, 02 Nov 2026 03:12:44 +0530</span>
+<span>Authentication-Results: mx.college.example;</span>
+<span>    <mark>spf=pass smtp.mailfrom=mailer.campus-pay.example</mark><b class="tent">1</b></span>
+<span>    dkim=none; <mark>dmarc=fail header.from=college.example</mark><b class="tent">2</b></span>
+<span>From: "Accounts Office" &lt;accounts@college.example&gt;</span>
+<span>Reply-To: <mark>accounts.college@freemail.example</mark><b class="tent">3</b></span>
+<span>Subject: Scholarship on hold, verify within 2 hours</span>
+<span> </span>
+<span>&lt;a href="hxxps://<mark>college.example.campus-pay[.]example</mark><b class="tent">4</b>/verify"&gt;</span>
+<span>    https://college.example/scholarship&lt;/a&gt;</span></code></pre>
+  </div>
+  <figcaption>
+    <ol class="findings-list">
+      {notes.map((n, i) => (
+        <li><b class="tent" aria-hidden="true">{i + 1}</b><div><strong>{n.title}</strong><p>{n.body}</p></div></li>
+      ))}
+    </ol>
+  </figcaption>
+</figure>
