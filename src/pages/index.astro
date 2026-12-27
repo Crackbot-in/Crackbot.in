@@ -1,100 +1,71 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroFigure from '../components/HeroFigure.astro';
-import Cover from '../components/Cover.astro';
 import ResearchList from '../components/ResearchList.astro';
-import { SITE, TOPICS, PRINCIPLES, type TopicKey } from '../data/site';
-import { getResearch, formatDate, readingTime } from '../data/research';
+import { SITE, TOPICS } from '../data/site';
+import { getResearch, formatDate } from '../data/research';
 
 const posts = await getResearch();
 const [lead, ...rest] = posts;
-const areas: TopicKey[] = ['vulnerabilities', 'malware', 'intelligence', 'forensics'];
+const areas = Object.entries(TOPICS).filter(([key]) => key !== 'notes');
+
+// From the disclosure policy. Bars are drawn to scale against 120 days;
+// the matching widths are .day-7 to .day-120 in global.css.
+const clock = [
+  { days: 7, text: 'We may publish if it is already being exploited' },
+  { days: 14, text: 'The vendor should have replied by now' },
+  { days: 90, text: 'We publish' },
+  { days: 120, text: 'We publish, if a fix was close and we agreed to wait' },
+];
 ---
 <Base>
   <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="label">Security research group &amp; think tank</p>
-        <h1>Security research, shared with the <em>community.</em></h1>
-        <p class="lede">We are a group of people who work in cyber security. We research vulnerabilities, malware and threat activity, and publish what we learn so others can use it.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/research/">Read the research</a>
-          <a class="btn btn-ghost" href="/disclosure/">Disclosure policy</a>
-        </div>
-      </div>
-      <HeroFigure />
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="latest">
-    <div class="section-head">
-      <h2 id="latest">Latest</h2>
-      <a href="/research/">All research</a>
+    <div class="hero-text">
+      <h1>We research vulnerabilities, malware and threat activity.</h1>
+      <p>Crackbot is an independent security research group. We publish what we learn so others can use it.</p>
     </div>
     {lead && (
-      <a class="feature" href={`/research/${lead.id}/`}>
-        <Cover post={lead} />
-        <div>
-          <div class="meta">
-            <span class={`topic topic-${lead.data.topic}`}>{TOPICS[lead.data.topic].short}</span>
-            <span>{formatDate(lead.data.date)}</span>
-            <span>{readingTime(lead.body)}</span>
-          </div>
-          <h3>{lead.data.title}</h3>
-          <p>{lead.data.summary}</p>
-        </div>
-      </a>
+      <div class="hero-lead">
+        <p>Latest, {formatDate(lead.data.date)}</p>
+        <h2><a href={`/research/${lead.id}/`}>{lead.data.title}</a></h2>
+        <p>{lead.data.summary}</p>
+      </div>
     )}
-    {rest.length > 0 && <div class="section"><ResearchList items={rest.slice(0, 5)} /></div>}
   </section>
 
-  <section class="wrap section" aria-labelledby="areas">
-    <div class="section-head">
-      <h2 id="areas">What we look at</h2>
-    </div>
-    <div class="areas">
-      {areas.map((key, i) => (
-        <div class="area">
-          <span class="num">0{i + 1}</span>
-          <span class={`swatch sw-${key}`}></span>
-          <h3><a href={`/research/topic/${key}/`}>{TOPICS[key].label}</a></h3>
-          <p>{TOPICS[key].blurb}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="how">
-    <div class="section-head">
-      <h2 id="how">How we work</h2>
-      <a href="/about/">About us</a>
-    </div>
-    <div class="principles">
-      {PRINCIPLES.map((p) => (
-        <div class="principle">
-          <h3>{p.title}</h3>
-          <p>{p.body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="band" aria-label="Disclosure">
-    <div class="wrap">
-      <div class="band-cell">
-        <p class="label">Vendors</p>
-        <h2>Found something in your product?</h2>
-        <p>If we find a vulnerability, including a zero-day, we report it to you privately first,<br />
-        and give you time to fix it.</p>
-        <a class="more" href="/disclosure/">Disclosure policy</a>
+  {rest.length > 0 && (
+    <section class="wrap section" aria-labelledby="index">
+      <div class="section-head">
+        <h2 id="index">Earlier research</h2>
+        <a href="/research/">Everything we’ve published</a>
       </div>
-      <div class="band-cell">
-        <p class="label">Researchers</p>
-        <h2>Found something in ours?</h2>
-        <p>Email <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a>.<br />
-        We will look into it and credit you if you would like.</p>
-        <a class="more" href="/.well-known/security.txt">security.txt</a>
-      </div>
+      <ResearchList items={rest.slice(0, 8)} />
+    </section>
+  )}
+
+  <section class="wrap section split" aria-labelledby="areas">
+    <h2 id="areas">What we work on</h2>
+    <dl class="areas">
+      {areas.map(([, t]) => <div><dt>{t.label}</dt><dd>{t.blurb}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="clock">
+    <div>
+      <h2 id="clock">When we find a vulnerability, the vendor hears first</h2>
+      <p>Then the clock starts. The <a href="/disclosure/">disclosure policy</a> has the full terms.</p>
     </div>
+    <ol class="clock">
+      {clock.map((c) => (
+        <li>
+          <div><strong>Day {c.days}</strong><span>{c.text}</span></div>
+          <span class={`bar day-${c.days}`}></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="report">
+    <h2 id="report">Found a problem in something of ours?</h2>
+    <p class="big">Write to <a href={`mailto:${SITE.securityEmail}`}>{SITE.securityEmail}</a>. We will look into it and credit you if you would like.</p>
   </section>
 </Base>

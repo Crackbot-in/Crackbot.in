@@ -1,5 +1,5 @@
 ---
-import { TOPICS } from '../data/site';
+import Authors from './Authors.astro';
 import { formatDate, type Research } from '../data/research';
 interface Props { items: Research[]; }
 const { items } = Astro.props;
@@ -10,14 +10,13 @@ const { items } = Astro.props;
   <ul class="list">
     {items.map((p) => (
       <li>
-        <a href={`/research/${p.id}/`}>
-          <span class="date">{formatDate(p.data.date)}</span>
-          <span>
-            <h3>{p.data.title}</h3>
-            <p>{p.data.summary}</p>
-          </span>
-          <span class="meta kind"><span class={`topic topic-${p.data.topic}`}>{TOPICS[p.data.topic].short}</span></span>
-        </a>
+        <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+        <div>
+          <h3><a href={`/research/${p.id}/`}>{p.data.title}</a></h3>
+          <p>{p.data.summary}</p>
+        </div>
+        <span>{p.data.kind}</span>
+        <span><Authors authors={p.data.authors} /></span>
       </li>
     ))}
   </ul>
